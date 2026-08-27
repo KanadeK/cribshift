@@ -3,7 +3,7 @@
 - [x] Research local/prior projects and three cross-domain candidates.
 - [x] Read five closest CNC project READMEs and record differences.
 - [x] Define product contract, boundaries, threat model, and success criteria.
-- [ ] Task 1: Create package skeleton and validated input contract.
+- [x] Task 1: Create package skeleton and validated input contract.
   - Acceptance: typed models load valid JSON; malformed and semantic-invalid
     inputs return stable codes and repair messages.
   - Verify: focused validation tests fail first, then pass.
