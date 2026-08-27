@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "machine": {
+    "magazine_capacity": 12,
+    "loaded_tools": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12"],
+    "fixed_tools": ["T01", "T02"]
+  },
+  "tools": [
+    {"id": "T01", "label": "Probe"},
+    {"id": "T02", "label": "Datum tool"},
+    {"id": "T03", "label": "Tool 03"},
+    {"id": "T04", "label": "Tool 04"},
+    {"id": "T05", "label": "Tool 05"},
+    {"id": "T06", "label": "Tool 06"},
+    {"id": "T07", "label": "Tool 07"},
+    {"id": "T08", "label": "Tool 08"},
+    {"id": "T09", "label": "Tool 09"},
+    {"id": "T10", "label": "Tool 10"},
+    {"id": "T11", "label": "Tool 11"},
+    {"id": "T12", "label": "Tool 12"},
+    {"id": "T13", "label": "Tool 13"},
+    {"id": "T14", "label": "Tool 14"},
+    {"id": "T15", "label": "Tool 15"},
+    {"id": "T16", "label": "Tool 16"},
+    {"id": "T17", "label": "Tool 17"},
+    {"id": "T18", "label": "Tool 18"},
+    {"id": "T19", "label": "Tool 19"},
+    {"id": "T20", "label": "Tool 20"}
+  ],
+  "jobs": [
+    {"id": "j01", "label": "Boundary operation 01", "tools": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12"], "after": []},
+    {"id": "j02", "label": "Boundary operation 02", "tools": ["T01", "T02", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13"], "after": ["j01"]},
+    {"id": "j03", "label": "Boundary operation 03", "tools": ["T01", "T02", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14"], "after": ["j02"]},
+    {"id": "j04", "label": "Boundary operation 04", "tools": ["T01", "T02", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15"], "after": ["j03"]},
+    {"id": "j05", "label": "Boundary operation 05", "tools": ["T01", "T02", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16"], "after": ["j04"]},
+    {"id": "j06", "label": "Boundary operation 06", "tools": ["T01", "T02", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"], "after": ["j05"]},
+    {"id": "j07", "label": "Boundary operation 07", "tools": ["T01", "T02", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18"], "after": ["j06"]},
+    {"id": "j08", "label": "Boundary operation 08", "tools": ["T01", "T02", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19"], "after": ["j07"]},
+    {"id": "j09", "label": "Boundary operation 09", "tools": ["T01", "T02", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20"], "after": ["j08"]},
+    {"id": "j10", "label": "Boundary operation 10", "tools": ["T01", "T02", "T03", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20"], "after": ["j09"]},
+    {"id": "j11", "label": "Boundary operation 11", "tools": ["T01", "T02", "T03", "T04", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20"], "after": ["j10"]},
+    {"id": "j12", "label": "Boundary operation 12", "tools": ["T01", "T02", "T03", "T04", "T05", "T14", "T15", "T16", "T17", "T18", "T19", "T20"], "after": ["j11"]}
+  ]
+}

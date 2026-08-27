@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "machine": {
+    "magazine_capacity": 2,
+    "loaded_tools": ["PROBE"],
+    "fixed_tools": ["PROBE"]
+  },
+  "tools": [
+    {"id": "PROBE", "label": "Fixed probe"},
+    {"id": "END10", "label": "10 mm end mill"},
+    {"id": "DRILL8", "label": "8 mm drill"}
+  ],
+  "jobs": [
+    {
+      "id": "oversize-op",
+      "label": "Operation that cannot fit",
+      "tools": ["END10", "DRILL8"],
+      "after": []
+    }
+  ]
+}

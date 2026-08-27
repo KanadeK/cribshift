@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "machine": {
+    "magazine_capacity": 3,
+    "loaded_tools": ["FACE", "DRILL6", "CHAMFER"],
+    "fixed_tools": []
+  },
+  "tools": [
+    {"id": "FACE", "label": "50 mm face mill"},
+    {"id": "DRILL6", "label": "6 mm drill"},
+    {"id": "CHAMFER", "label": "90 degree chamfer mill"},
+    {"id": "END8", "label": "8 mm end mill"},
+    {"id": "BALL6", "label": "6 mm ball end mill"}
+  ],
+  "jobs": [
+    {
+      "id": "bracket-rough",
+      "label": "Bracket rough and radius",
+      "tools": ["END8", "BALL6"],
+      "after": []
+    },
+    {
+      "id": "stock-face",
+      "label": "Face and spot stock",
+      "tools": ["FACE", "DRILL6"],
+      "after": []
+    },
+    {
+      "id": "side-pocket",
+      "label": "Mill side pocket",
+      "tools": ["END8"],
+      "after": ["stock-face"]
+    },
+    {
+      "id": "edge-finish",
+      "label": "Finish radius and break edges",
+      "tools": ["CHAMFER", "BALL6"],
+      "after": ["bracket-rough"]
+    }
+  ]
+}

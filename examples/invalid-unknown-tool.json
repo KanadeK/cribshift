@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "machine": {
+    "magazine_capacity": 2,
+    "loaded_tools": ["FACE"],
+    "fixed_tools": []
+  },
+  "tools": [
+    {"id": "FACE", "label": "50 mm face mill"}
+  ],
+  "jobs": [
+    {
+      "id": "missing-tool-op",
+      "label": "Operation with a catalog typo",
+      "tools": ["DRILL404"],
+      "after": []
+    }
+  ]
+}
