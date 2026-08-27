@@ -15,11 +15,11 @@ minimum-load job sequence plus operator-facing load/unload sheets.
 
 ## Commands
 
-- Full gate: `uv run --frozen python scripts/check.py`
-- Focused tests: `uv run --frozen pytest tests/test_<area>.py`
-- Format: `uv run --frozen ruff format --check .`
-- Lint: `uv run --frozen ruff check .`
-- Type check: `uv run --frozen mypy src tests scripts`
+- Full gate: `uv run --no-sync --frozen python scripts/check.py`
+- Focused tests: `uv run --no-sync --frozen pytest tests/test_<area>.py`
+- Format: `uv run --no-sync --frozen ruff format --check .`
+- Lint: `uv run --no-sync --frozen ruff check .`
+- Type check: `uv run --no-sync --frozen mypy src tests scripts`
 - Build: `uv build`
 
 ## Conventions

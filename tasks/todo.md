@@ -9,7 +9,7 @@
   - Verify: focused validation tests fail first, then pass.
   - Files: `pyproject.toml`, `src/cribshift/model.py`,
     `src/cribshift/input.py`, `tests/test_input.py`.
-- [ ] Task 2: Implement deterministic fixed-order magazine transitions.
+- [x] Task 2: Implement deterministic fixed-order magazine transitions.
   - Acceptance: fixed tools stay loaded; minimal local load/unload transitions
     are correct; structurally infeasible jobs are explained.
   - Verify: focused transition tests and one failure fixture pass.
