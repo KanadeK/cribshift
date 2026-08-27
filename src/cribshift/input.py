@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterable
+from pathlib import Path
 from typing import Never
 
 from cribshift.model import Job, Machine, Problem, Tool
@@ -353,3 +354,24 @@ def parse_problem(raw: str) -> Problem:
     _known_references(problem)
     _acyclic(problem.jobs)
     return problem
+
+
+def load_problem(path: Path) -> Problem:
+    """Read a bounded UTF-8 file and return its validated problem."""
+
+    raw = path.read_bytes()
+    if len(raw) > MAX_INPUT_BYTES:
+        _fail(
+            "input_too_large",
+            f"Input is {len(raw)} bytes; the limit is {MAX_INPUT_BYTES}.",
+            "Split the batch or remove unrelated data from the JSON file.",
+        )
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        _fail(
+            "invalid_encoding",
+            "Input is not valid UTF-8.",
+            "Save the document as UTF-8 JSON and run CribShift again.",
+        )
+    return parse_problem(text)

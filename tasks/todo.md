@@ -19,7 +19,7 @@
     independent exhaustive oracle confirms a non-trivial optimum.
   - Verify: solver and oracle tests pass within the declared bounds.
   - Files: `src/cribshift/planner.py`, `tests/test_planner.py`.
-- [ ] Task 4: Implement renderers and CLI.
+- [x] Task 4: Implement renderers and CLI.
   - Acceptance: installed-style command creates deterministic JSON/CSV/HTML;
     labels are escaped; exit `1`/`2` create no artifacts.
   - Verify: CLI integration tests cover success, boundary, and failures.
