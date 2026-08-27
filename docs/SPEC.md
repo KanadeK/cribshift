@@ -93,7 +93,9 @@ Exit codes:
 - `1`: structurally infeasible valid batch; diagnostics printed and no artifacts
   created.
 - `2`: invalid input, exact-search budget exceeded, CLI misuse, or I/O failure;
-  repair guidance printed and no artifacts created.
+  repair guidance is printed. Validation and search failures occur before any
+  output write; a filesystem failure can interrupt an update to an existing
+  output directory.
 
 ## Outputs
 

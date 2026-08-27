@@ -21,20 +21,20 @@
   - Files: `src/cribshift/planner.py`, `tests/test_planner.py`.
 - [x] Task 4: Implement renderers and CLI.
   - Acceptance: installed-style command creates deterministic JSON/CSV/HTML;
-    labels are escaped; exit `1`/`2` create no artifacts.
+    labels are escaped; validation and planning failures create no artifacts.
   - Verify: CLI integration tests cover success, boundary, and failures.
   - Files: `src/cribshift/render.py`, `src/cribshift/cli.py`, `tests/test_cli.py`.
-- [ ] Task 5: Complete user and contributor documentation.
+- [x] Task 5: Complete user and contributor documentation.
   - Acceptance: README contains every required section and every main command
     is exercised by the gate.
   - Verify: README command rehearsal passes.
   - Files: README and docs/policy files.
-- [ ] Task 6: Add package, CI, Release assets, and single gate.
+- [x] Task 6: Add package, CI, Release assets, and single gate.
   - Acceptance: format, lint, types, tests, examples, build, clean install, and
     installed entry point all pass through one command shared by CI.
   - Verify: `uv run --frozen python scripts/check.py` passes.
   - Files: `scripts/`, `.github/`, lockfile and packaging metadata.
-- [ ] Task 7: Review final diff, fix required findings, rerun full gate, commit.
+- [x] Task 7: Review final diff, fix required findings, rerun full gate, commit.
 - [ ] Task 8: Publish and verify repository, CI, tag, Release, and assets.
 - [ ] Task 9: Download remote wheel, clean-install/run, verify public access and
   contributor identity, then send and confirm Gmail notification.

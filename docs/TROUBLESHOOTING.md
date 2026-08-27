@@ -1,7 +1,7 @@
 # Troubleshooting
 
-CribShift prints `error[code]` followed by a `fix:` line. It does not create new
-plan artifacts unless the complete input validates and the exact plan finishes.
+CribShift prints `error[code]` followed by a `fix:` line. Validation,
+feasibility, and exact-search failures happen before output publishing begins.
 
 ## `error[unknown_tool]`
 
@@ -31,7 +31,9 @@ the file with `examples/demo-shop.json`.
 
 Check that the input exists, the `--out` parent is writable, and the output path
 is a directory rather than a file. CribShift renders all three artifacts before
-writing them and reports filesystem failures instead of hiding them.
+writing them and reports filesystem failures instead of hiding them. Use a new
+output directory when existing artifacts must remain untouched: a filesystem
+failure can interrupt replacement inside an existing directory.
 
 ## Command is not found after installation
 

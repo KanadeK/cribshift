@@ -111,8 +111,8 @@ See [the full contract](docs/SPEC.md) and the committed
 
 ## Failures you can fix
 
-CribShift writes no new artifacts when validation, feasibility, search, or I/O
-fails. Diagnostics contain a stable code and a concrete repair:
+Validation, feasibility, and search failures happen before CribShift starts
+publishing artifacts. Diagnostics contain a stable code and a concrete repair:
 
 ```text
 error[job_exceeds_capacity]: Job 'oversize-op' needs 3 simultaneous magazine slots, but capacity is 2.
