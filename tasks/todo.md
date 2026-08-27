@@ -14,7 +14,7 @@
     are correct; structurally infeasible jobs are explained.
   - Verify: focused transition tests and one failure fixture pass.
   - Files: `src/cribshift/planner.py`, `tests/test_transitions.py`, examples.
-- [ ] Task 3: Implement exact precedence-aware sequence optimization.
+- [x] Task 3: Implement exact precedence-aware sequence optimization.
   - Acceptance: solver respects dependencies and deterministic ties; an
     independent exhaustive oracle confirms a non-trivial optimum.
   - Verify: solver and oracle tests pass within the declared bounds.

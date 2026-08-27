@@ -66,8 +66,10 @@ Boundary limits:
 
 ## Optimization contract
 
-The exact solver explores every reachable `(completed jobs, magazine state)`
-under precedence constraints. Plans are ranked by:
+The exact solver explores reachable `(completed jobs, magazine state)` pairs
+under precedence constraints, with a hard v0.1.0 budget of 50,000 unique search
+states. It fails explicitly with repair guidance when a dense batch exceeds that
+budget; it never silently substitutes a heuristic. Accepted plans are ranked by:
 
 1. fewest tool loads;
 2. fewest tool unloads;
@@ -90,8 +92,8 @@ Exit codes:
 - `0`: feasible plan and all artifacts written.
 - `1`: structurally infeasible valid batch; diagnostics printed and no artifacts
   created.
-- `2`: invalid input, CLI misuse, or I/O failure; repair guidance printed and no
-  artifacts created.
+- `2`: invalid input, exact-search budget exceeded, CLI misuse, or I/O failure;
+  repair guidance printed and no artifacts created.
 
 ## Outputs
 
@@ -148,8 +150,9 @@ The only trust boundary is a local untrusted JSON file plus CLI paths. Assets ar
 availability, filesystem integrity, and trustworthy reports. Abuse cases are
 oversized or deeply malformed JSON, duplicate keys, control characters, HTML
 injection through labels, path/type errors, and state explosion. Mitigations are
-the input size and problem bounds above, boundary validation, HTML escaping, no
-shell execution, no network/runtime dependencies, and fail-fast diagnostics.
+the input size and problem bounds above, a 50,000-state search budget, boundary
+validation, HTML escaping, no shell execution, no network/runtime dependencies,
+and fail-fast diagnostics.
 
 ## Boundaries
 
@@ -178,6 +181,8 @@ shell execution, no network/runtime dependencies, and fail-fast diagnostics.
 
 - One machine and one tool magazine.
 - At most 12 jobs, 20 tools, and 12 magazine pockets.
+- At most 50,000 unique exact-search states; add genuine `after` constraints or
+  split a dense batch when this budget is exceeded.
 - Tool loads are treated as equal cost; no per-tool loading time or pocket
   position cost.
 - No due dates, setup families, parallel machines, tool life, duplicate physical

@@ -8,10 +8,11 @@ from itertools import combinations
 from cribshift.model import Job, Machine, Problem
 
 TransitionOption = tuple[frozenset[str], frozenset[str], frozenset[str]]
+MAX_SEARCH_STATES = 50_000
 
 
-class InfeasibleError(RuntimeError):
-    """A valid problem that cannot fit one or more jobs in the magazine."""
+class PlanningError(RuntimeError):
+    """A stable planning failure with actionable repair guidance."""
 
     def __init__(self, code: str, message: str, repair: str) -> None:
         super().__init__(message)
@@ -21,6 +22,14 @@ class InfeasibleError(RuntimeError):
 
     def __str__(self) -> str:
         return f"{self.code}: {self.message} Repair: {self.repair}"
+
+
+class InfeasibleError(PlanningError):
+    """A valid problem that cannot fit one or more jobs in the magazine."""
+
+
+class SearchLimitError(PlanningError):
+    """A batch whose exact state space exceeds the declared runtime budget."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,8 +62,15 @@ class _Candidate:
     magazine_signature: tuple[tuple[str, ...], ...]
 
     @property
-    def rank(self) -> tuple[int, int, tuple[tuple[str, ...], ...]]:
-        return self.loads, self.unloads, self.magazine_signature
+    def rank(
+        self,
+    ) -> tuple[int, int, tuple[str, ...], tuple[tuple[str, ...], ...]]:
+        return (
+            self.loads,
+            self.unloads,
+            tuple(step.job_id for step in self.steps),
+            self.magazine_signature,
+        )
 
 
 def transition_options(
@@ -162,3 +178,63 @@ def baseline_plan(problem: Problem) -> Plan:
 
     _assert_feasible(problem)
     return _plan_order(problem, _baseline_order(problem))
+
+
+def optimize_plan(problem: Problem) -> Plan:
+    """Return the exact precedence-valid minimum-load plan."""
+
+    _assert_feasible(problem)
+    job_count = len(problem.jobs)
+    prerequisite_masks: list[int] = []
+    index_by_id = {job.id: index for index, job in enumerate(problem.jobs)}
+    for job in problem.jobs:
+        mask = 0
+        for predecessor in job.after:
+            mask |= 1 << index_by_id[predecessor]
+        prerequisite_masks.append(mask)
+
+    initial_magazine = problem.machine.loaded_tools
+    states: dict[tuple[int, frozenset[str]], _Candidate] = {
+        (0, initial_magazine): _Candidate(0, 0, (), ())
+    }
+    search_states = 1
+    for step_index in range(1, job_count + 1):
+        next_states: dict[tuple[int, frozenset[str]], _Candidate] = {}
+        for (completed_mask, before), candidate in states.items():
+            for job_index, job in enumerate(problem.jobs):
+                job_bit = 1 << job_index
+                if completed_mask & job_bit:
+                    continue
+                if prerequisite_masks[job_index] & ~completed_mask:
+                    continue
+                for option in transition_options(problem.machine, before, job):
+                    extended = _extend_candidate(
+                        candidate,
+                        step_index,
+                        job,
+                        before,
+                        option,
+                    )
+                    state = (completed_mask | job_bit, option[2])
+                    previous = next_states.get(state)
+                    if previous is None:
+                        search_states += 1
+                        if search_states > MAX_SEARCH_STATES:
+                            raise SearchLimitError(
+                                "search_limit",
+                                "The exact planner exceeded its 50,000-state "
+                                "v0.1.0 search budget.",
+                                "Add real job after constraints or split this "
+                                "batch into smaller planning runs.",
+                            )
+                    if previous is None or extended.rank < previous.rank:
+                        next_states[state] = extended
+        states = next_states
+
+    winner = min(states.values(), key=lambda candidate: candidate.rank)
+    return Plan(
+        order=tuple(step.job_id for step in winner.steps),
+        steps=winner.steps,
+        total_loads=winner.loads,
+        total_unloads=winner.unloads,
+    )
