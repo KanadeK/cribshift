@@ -162,4 +162,4 @@ security issues through the process in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 KanadeK
+[MITNC-1.0](LICENSE) © 2026 KanadeK
